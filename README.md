@@ -45,7 +45,7 @@ its hash, then comparing this hash against the target hashes it aims to crack.If
 
 * What would be the maximum number of hashes `john` would compute assuming a 
   stragiht dictionary attack, `500_passwords.txt`, and the list of yescrypt hashes?
-* **ANSWER:** 31000s
+* **ANSWER:** 31000
 
 ---
 
