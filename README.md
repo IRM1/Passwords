@@ -31,10 +31,10 @@ its hash, then comparing this hash against the target hashes it aims to crack.If
  the passwords
 
 * What is the difference between our two hash files in `/data`?
-* **ANSWER:**
+* **ANSWER:** Both files contain hashes, but they are hashed using different hashing algorithms. For example, SHA-512 is hashed using SHA-512, and yescrypt is hashed using yescrypt.
 
 * What benefit would `john` bring us when trying to crack *all* of the hashes provided (both the yescrypt and sha512 hashes)?
-* **ANSWER:**
+* **ANSWER:** John can crack hashes that were compiled using different hashing algorithms, such as yescrypt and SHA-512. Therefore, you can use John to crack both types of password hashes.
 
 ---
 
@@ -45,7 +45,7 @@ its hash, then comparing this hash against the target hashes it aims to crack.If
 
 * What would be the maximum number of hashes `john` would compute assuming a 
   stragiht dictionary attack, `500_passwords.txt`, and the list of yescrypt hashes?
-* **ANSWER:** `500_passwords.txt` has 500 passwords in the file therefore it will compute 500 hashes
+* **ANSWER:** 31000s
 
 ---
 
