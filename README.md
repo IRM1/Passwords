@@ -15,13 +15,13 @@ Name:
 its hash, then comparing this hash against the target hashes it aims to crack.If they match hashcat shows
  what the password was.
 
-The advantage of this mode is it's quick and works well for simple passwords, especially those that people pick from common
- words or phrases. It's faster than trying every possible password combination, which is what happens in a brute-force attack
-. So, if someone uses a password that's easy to guess or found in a dictionary, this method can crack it quickly.
-The disadvantage of this method is that it doesn't do well against complicated passwords. If a password includes a mix of
- unusual characters, numbers, and both upper and lower case letters, and doesn't form a regular word, this mode might not
- crack it. That's because it relies on a list of guessed passwords and complex passwords are less likely to be on that list.
- So, while it's great for simple passwords, it's not the best choice for cracking more complex ones.
+  The advantage of this mode is it's quick and works well for simple pass  words, especially those that people pick from common
+  words or phrases. It's faster than trying every possible password combi  nation, which is what happens in a brute-force attack.
+  So, if someone uses a password that's easy to guess or found in a dictionary, this method can crack it quickly.
+  The disadvantage of this method is that it doesn't do well against complicated passwords. If a password includes a mix of
+  unusual characters, numbers, and both upper and lower case letters, and doesn't form a regular word, this mode might not
+  crack it. That's because it relies on a list of guessed passwords and complex passwords are less likely to be on that list.
+  So, while it's great for simple passwords, it's not the best choice for cracking more complex ones.
  
 * How many passwords were you able to crack using `hashcat` with the `500_passwords.txt`?
 * **ANSWER:** 22
@@ -86,23 +86,23 @@ here was clear: if a password hash corresponded to a password not in our 500-wor
 list, Hashcat wouldn't be able to crack it. The main issue was that the 500-word
 bank was too small.
 
-Next, we switched to another tool, John the Ripper. It's kind of smarter because
-it doesn't just use the words in the dictionary; it also mixes them up a bit – like
-changing 'hello' to 'HeLlO' or 'hello123'. This helped us break some passwords
-that we couldn't crack before, mainly because it could guess slightly more complex
-ones that were still based on the dictionary words. However, the limitation was
-essentially the same as in the first task.
+  Next, we switched to another tool, John the Ripper. It's kind of smarter because
+  it doesn't just use the words in the dictionary; it also mixes them up a bit – like
+  changing 'hello' to 'HeLlO' or 'hello123'. This helped us break some passwords
+  that we couldn't crack before, mainly because it could guess slightly more complex
+  ones that were still based on the dictionary words. However, the limitation was
+  essentially the same as in the first task.
 
-Finally, we overcame the limitations we faced in the previous two tasks by using a
-bigger dictionary. This meant we had tons more words to try. This was key because
-the more words you have to guess from, the better your chances are of finding the
-passwords. Therefore, we managed to crack those tough passwords that the smaller
-dictionary couldn't handle.
+  Finally, we overcame the limitations we faced in the previous two tasks by using a
+  bigger dictionary. This meant we had tons more words to try. This was key because
+  the more words you have to guess from, the better your chances are of finding the
+  passwords. Therefore, we managed to crack those tough passwords that the smaller
+  dictionary couldn't handle.
 
-In conclusion, each step had its own limits. The first was too simple with too few
-words to guess from. The second was smarter but still limited by the words it knew.
-The last step worked the best because it had a massive list of words, and that's why
-we could crack more passwords with it.
+  In conclusion, each step had its own limits. The first was too simple with too few
+  words to guess from. The second was smarter but still limited by the words it knew.
+  The last step worked the best because it had a massive list of words, and that's why
+  we could crack more passwords with it.
 
 
 ---
