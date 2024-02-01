@@ -86,12 +86,9 @@ here was clear: if a password hash corresponded to a password not in our 500-wor
 list, Hashcat wouldn't be able to crack it. The main issue was that the 500-word
 bank was too small.
 
-  Next, we switched to another tool, John the Ripper. It's kind of smarter because
-  it doesn't just use the words in the dictionary; it also mixes them up a bit – like
-  changing 'hello' to 'HeLlO' or 'hello123'. This helped us break some passwords
-  that we couldn't crack before, mainly because it could guess slightly more complex
-  ones that were still based on the dictionary words. However, the limitation was
-  essentially the same as in the first task.
+  Next, we switched to another tool, John the Ripper, which is somewhat smarter because
+  it can use different hashing algorithms. Therefore, it has the capability to crack a wider
+  range of passwords. However, it still shares the same limitations as the first tool we used..
 
   Finally, we overcame the limitations we faced in the previous two tasks by using a
   bigger dictionary. This meant we had tons more words to try. This was key because
