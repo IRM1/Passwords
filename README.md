@@ -9,23 +9,43 @@ Name:
 ## Task 1 - `hashcat`
 
 * Describe what the `-a 0` flag does when used with `hashcat`.  Be verbose and explain its greatest strength and weakness.
+* **ANSWER:** The -a 0 flag in Hashcat is a command option that specifies the attack mode to be used for attempting to crack
+ passwords. In the context of this flag, -a 0 denotes the "Straight" attack mode. This mode uses a pre-compiled list of
+ potential passwords. In Straight attack mode, Hashcat operates by taking each entry from the wordlist and computing
+its hash, then comparing this hash against the target hashes it aims to crack.If they match hashcat shows
+ what the password was.
 
+The advantage of this mode is it's quick and works well for simple passwords, especially those that people pick from common
+ words or phrases. It's faster than trying every possible password combination, which is what happens in a brute-force attack
+. So, if someone uses a password that's easy to guess or found in a dictionary, this method can crack it quickly.
+The disadvantage of this method is that it doesn't do well against complicated passwords. If a password includes a mix of
+ unusual characters, numbers, and both upper and lower case letters, and doesn't form a regular word, this mode might not
+ crack it. That's because it relies on a list of guessed passwords and complex passwords are less likely to be on that list.
+ So, while it's great for simple passwords, it's not the best choice for cracking more complex ones.
+ 
 * How many passwords were you able to crack using `hashcat` with the `500_passwords.txt`?
+* **ANSWER:** 22
 
 * Describe what would be needed to crack all hashes in the `/data/sha512.hashes` file.
+* **ANSWER:** To crack all files in sha512 we need all the possible  passwords in the dictornary we are using to attack
+ the passwords
 
 * What is the difference between our two hash files in `/data`?
+* **ANSWER:**
 
 * What benefit would `john` bring us when trying to crack *all* of the hashes provided (both the yescrypt and sha512 hashes)?
+* **ANSWER:**
 
 ---
 
 ## Task 2 - `john`
 
 * How many passwords were you able to crack using `john` with the `500_passwords.txt`?
+* **ANSWER:** 23
 
 * What would be the maximum number of hashes `john` would compute assuming a 
   stragiht dictionary attack, `500_passwords.txt`, and the list of yescrypt hashes?
+* **ANSWER:** `500_passwords.txt` has 500 passwords in the file therefore it will compute 500 hashes
 
 ---
 
@@ -41,11 +61,49 @@ Choose ***one*** of the following tasks and document your progress ***well***.
 For whichever you chose write a report below documenting the following:
 
 * Which task you chose.
+* **ANSWER:** I choose task 3
+
 * Your research (relevant links) and an overview of your testing.
+* **ANSWER:** First, I had to download the rockyou.txt file from the provided link. Then, I used 
+the `gunzip rockyou.txt.gz` command to decompress the rockyou.txt file. After 
+decompression, I ran the following command to start cracking the passwords: 
+`hashcat -m 1800 -a 0 /home/muhammad10/ceg-3400-lab-2-passwords-IRM1/data/sha512.hashes 
+/home/muhammad10/ceg-3400-lab-2-passwords-IRM1/rockyou.txt`.
+
 * Your final successful attempt (or why you think your attempt failed).
+* **ANSWER:** My first attempt was succesfull it started to crack passwords
+ 
 * An estimate of the total number of hashes computed to complete this task.
+* **ANSWER** I let it run until it computed 8 hashes, but the first password that it cracked
+was password123, which was not in the `500_passwords.txt`. However, there were
+other passwords as well that were not in `500_passwords.txt`, like hello123,
+applepie, pizza, coolbeans.
+
 * Each of the tasks above crack a hash that was not previously found.  Give a detailed description of how and why it was not found 
-  previously and what your attack did differently. 
+  previously and what your attack did differently.
+* **ANSWER:** First, we started off with Hashcat, using a word list of 500 words. The limitation
+here was clear: if a password hash corresponded to a password not in our 500-word
+list, Hashcat wouldn't be able to crack it. The main issue was that the 500-word
+bank was too small.
+
+Next, we switched to another tool, John the Ripper. It's kind of smarter because
+it doesn't just use the words in the dictionary; it also mixes them up a bit – like
+changing 'hello' to 'HeLlO' or 'hello123'. This helped us break some passwords
+that we couldn't crack before, mainly because it could guess slightly more complex
+ones that were still based on the dictionary words. However, the limitation was
+essentially the same as in the first task.
+
+Finally, we overcame the limitations we faced in the previous two tasks by using a
+bigger dictionary. This meant we had tons more words to try. This was key because
+the more words you have to guess from, the better your chances are of finding the
+passwords. Therefore, we managed to crack those tough passwords that the smaller
+dictionary couldn't handle.
+
+In conclusion, each step had its own limits. The first was too simple with too few
+words to guess from. The second was smarter but still limited by the words it knew.
+The last step worked the best because it had a massive list of words, and that's why
+we could crack more passwords with it.
+
 
 ---
 
